@@ -66,6 +66,7 @@ const nav = [
   { href: "#included", label: "What’s included" },
   { href: "#how", label: "How it works" },
   { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export default function DeskPage() {
@@ -117,7 +118,7 @@ export default function DeskPage() {
               San Diego local businesses
             </p>
             <h1 className="mt-4 max-w-xl font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">
-              A written admin desk for the work between customers.
+              Your San Diego bilingual personal assistant — inbox, follow-ups, and reviews, handled in writing.
             </h1>
             <p className="text-muted-foreground mt-5 max-w-xl text-lg leading-relaxed">
               Desk by Seb handles inbox, follow-ups, and reviews for salons,
@@ -524,6 +525,45 @@ export default function DeskPage() {
             >
               <KickoffForm />
             </Suspense>
+          </div>
+        </section>
+
+        <section
+          id="faq"
+          className="mx-auto max-w-6xl scroll-mt-16 px-5 py-16 md:py-20"
+        >
+          <h2 className="font-serif text-3xl tracking-tight sm:text-4xl">
+            Frequently asked questions
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {[
+              [
+                "How do I hire a virtual assistant in San Diego?",
+                "Book a 15-minute kickoff with Desk by Seb. You pick Entry at $79.99/mo for one automation, or Premium at $997/mo for the full desk. Every reply is drafted for your approval first.",
+              ],
+              [
+                "What does Desk by Seb do?",
+                "Inbox and email management, customer follow-ups, and Google review replies for San Diego salons, clinics, shops, and trades. Day-to-day stays in writing — no phone required.",
+              ],
+              [
+                "How much does Desk by Seb cost?",
+                "Entry is $79.99/mo for one automation. Premium is $997/mo, with the first month at $797 when you book a kickoff call. Either tier cancels anytime with 14 days’ notice.",
+              ],
+              [
+                "Do I have to get on the phone?",
+                "No. Kickoff is 15 minutes, then everything runs in writing, with a weekly written summary and async check-ins.",
+              ],
+            ].map(([question, answer]) => (
+              <article
+                key={question}
+                className="border-border rounded-[28px] border bg-white p-6"
+              >
+                <h3 className="text-lg font-semibold">{question}</h3>
+                <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                  {answer}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
       </main>
