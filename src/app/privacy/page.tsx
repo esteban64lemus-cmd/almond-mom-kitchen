@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/marketing/legal-page";
 import { absoluteUrl, CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
 const description =
-  "How Almond Mom Kitchen collects, uses, and protects your information — accounts, newsletter, AI kitchen tools, and affiliate links.";
+  "How Almond Mom Kitchen collects, uses, and protects your information — accounts, the Sunday letter, AI kitchen tools, ebook purchases, ads, and affiliate links.";
 
 export const metadata: Metadata = {
   title: `Privacy Policy | ${SITE_NAME}`,
@@ -17,13 +17,13 @@ export const metadata: Metadata = {
 };
 
 // Written to match what the code does as of Nov 2026. Update it whenever a new data flow ships
-// (health-app sync, photo scanning, ads). Not legal advice — have it reviewed before scaling.
+// (health-app sync, photo scanning). Ads, Kit and ebook sales were added Dec 2026. Not legal advice — have it reviewed before scaling.
 export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="Almond Mom · Legal"
       title="Privacy Policy"
-      updated="November 23, 2026"
+      updated="December 17, 2026"
     >
       <p>
         Almond Mom Kitchen (&ldquo;Almond Mom,&rdquo; &ldquo;we,&rdquo;
@@ -40,8 +40,13 @@ export default function PrivacyPage() {
           provider.
         </li>
         <li>
-          <strong>Newsletter.</strong> Your email address and which page you
-          signed up from.
+          <strong>The Sunday letter.</strong> Your email address and which page
+          you signed up from.
+        </li>
+        <li>
+          <strong>Ebook purchases.</strong> If you buy the ebook, the checkout
+          provider collects your name, email, and payment details. We see your
+          name, email, and what you bought, never your full card number.
         </li>
         <li>
           <strong>What you type into AI tools.</strong> Ingredients you enter in
@@ -84,10 +89,41 @@ export default function PrivacyPage() {
           and Shop Upgrader suggestions from the text you enter
         </li>
         <li>
+          <strong>Kit</strong> — sends the Sunday letter and sells the ebook
+        </li>
+        <li>
+          <strong>Stripe</strong> — processes ebook payments through Kit
+        </li>
+        <li>
           <strong>ElevenLabs</strong> — turns text into speech for the voice
           feature
         </li>
       </ul>
+
+      <h2>Advertising and cookies</h2>
+      <p>
+        Some pages may show ads served by Google AdSense. Third-party vendors,
+        including Google, use cookies to serve ads based on your prior visits
+        to this site and other sites. Google&apos;s use of advertising cookies
+        lets it and its partners serve ads based on those visits. You can turn
+        off personalized ads in{" "}
+        <a href="https://adssettings.google.com" rel="noopener noreferrer">
+          Google&apos;s Ads Settings
+        </a>{" "}
+        or opt out of some third-party vendors&apos; cookies at{" "}
+        <a href="https://www.aboutads.info/choices" rel="noopener noreferrer">
+          aboutads.info
+        </a>
+        . Visitors in the EEA, UK, and Switzerland are asked for consent before
+        ad cookies are used. See{" "}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          rel="noopener noreferrer"
+        >
+          how Google uses data from partner sites
+        </a>
+        .
+      </p>
 
       <h2>Affiliate links</h2>
       <p>
@@ -105,8 +141,9 @@ export default function PrivacyPage() {
         </a>
         . California residents have rights under the CCPA/CPRA, including the
         right to know, delete, and correct personal information and to opt out
-        of its sale or sharing. We don&apos;t sell or share personal information
-        for cross-context behavioral advertising. Clearing your browser storage
+        of its sale or sharing. We don&apos;t sell your personal information. If
+        ads run on the site, Google may use cookies for personalized ads as
+        described above; you can opt out using the links in that section. Clearing your browser storage
         removes saved recipes, cart, and quest data.
       </p>
 
