@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Almond Mom · Legal"
       title="Privacy Policy"
-      updated="November 23, 2026"
+      updated="December 25, 2026"
     >
       <p>
         Almond Mom Kitchen (&ldquo;Almond Mom,&rdquo; &ldquo;we,&rdquo;
@@ -75,6 +75,10 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Supabase</strong> — accounts and newsletter storage
+        </li>
+        <li>
+          <strong>Kit</strong> — stores newsletter subscribers and sends the
+          newsletter
         </li>
         <li>
           <strong>Vercel</strong> — hosting, Web Analytics, and Speed Insights

@@ -2,10 +2,19 @@
 
 import { FormEvent, useState } from "react";
 
+// Kit's public form endpoint (the same one its embed uses), so no API key is needed.
+const KIT_FORM_URL = "https://app.kit.com/forms/10383413/subscriptions";
+
+type KitResponse = {
+  status?: string;
+  url?: string;
+  errors?: { messages?: string[] };
+};
+
 export function NewsletterForm({
   source = "site",
-  heading = "Get clean kitchen notes",
-  subcopy = "Seed-oil swaps, almond mom weeknight recipes, and preventive kitchen habits — one short email.",
+  heading = "Join Almond Mom",
+  subcopy = "Free recipes and plain-English help, sent to your email.",
 }: {
   source?: string;
   heading?: string;
@@ -20,15 +29,30 @@ export function NewsletterForm({
     setStatus("loading");
     setMessage("");
     try {
-      const response = await fetch("/api/newsletter", {
+      const form = new FormData();
+      form.append("email_address", email.trim());
+      const response = await fetch(KIT_FORM_URL, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: form,
+      });
+      // Kit answers 200 even when it rejects a signup, so check the status field.
+      const data = (await response.json()) as KitResponse;
+      if (data.status === "quarantined" && data.url) {
+        // Kit wants a quick "are you human" check before it adds this person.
+        window.location.assign(data.url);
+        return;
+      }
+      if (!response.ok || data.status !== "success") {
+        throw new Error(data.errors?.messages?.[0] || "Could not subscribe. Please try again.");
+      }
+      // Best-effort backup copy that also records which page the signup came from.
+      void fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, source }),
-      });
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not subscribe");
-      }
+        keepalive: true,
+      }).catch(() => {});
       setStatus("ok");
       setMessage("You're on the list. Welcome to the kitchen.");
       setEmail("");
