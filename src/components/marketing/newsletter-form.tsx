@@ -54,7 +54,7 @@ export function NewsletterForm({
         keepalive: true,
       }).catch(() => {});
       setStatus("ok");
-      setMessage("You're on the list. Welcome to the kitchen.");
+      setMessage("Almost done! Check your email and tap the link.");
       setEmail("");
     } catch (error) {
       setStatus("error");
