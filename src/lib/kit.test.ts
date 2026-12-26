@@ -14,6 +14,17 @@ describe("addToKit", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
+  it("uses the public form address when only the form ID is set", async () => {
+    process.env = { ...env, KIT_API_KEY: "", KIT_FORM_ID: "311" };
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: true });
+    await expect(addToKit("a@b.co", { fetchImpl })).resolves.toBe("ok");
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+    expect(fetchImpl).toHaveBeenCalledWith(
+      "https://app.kit.com/forms/311/subscriptions",
+      expect.objectContaining({ method: "POST", body: JSON.stringify({ email_address: "a@b.co" }) }),
+    );
+  });
+
   it("creates the subscriber, then adds them to the form", async () => {
     process.env = { ...env, KIT_API_KEY: "kit_test", KIT_FORM_ID: "311" };
     const fetchImpl = jest.fn().mockResolvedValue({ ok: true });
