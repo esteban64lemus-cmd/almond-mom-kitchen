@@ -1,7 +1,7 @@
 "use server";
 
 import { createClient } from "@/utils/supabase/server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export async function signUp(formData: FormData) {
@@ -16,14 +16,22 @@ export async function signUp(formData: FormData) {
     return { error: "Missing required fields." };
   }
 
-  const { error } = await supabase.auth.signUp({
+  // Send the confirm link back to the site the visitor signed up on, so it
+  // never falls back to a protected *.vercel.app URL or localhost.
+  const headerList = await headers();
+  const origin =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    headerList.get("origin") ||
+    "https://www.almondmom.online";
+
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
         full_name: fullName,
       },
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/auth/callback`,
+      emailRedirectTo: `${origin}/auth/callback?next=/setup`,
     },
   });
 
@@ -31,7 +39,15 @@ export async function signUp(formData: FormData) {
     return { error: error.message };
   }
 
-  // After signup, redirect to setup or a "check email" page
+  // Email confirmation is on, so there is no session yet. Tell the visitor to
+  // check their inbox instead of sending them to a page that bounces them.
+  if (!data.session) {
+    return {
+      checkEmail:
+        "Almost there! We sent you an email. Tap the link in it to finish joining.",
+    };
+  }
+
   redirect("/setup");
 }
 
