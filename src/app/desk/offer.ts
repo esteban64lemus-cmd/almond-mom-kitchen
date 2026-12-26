@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "esteban64lemus@gmail.com";
+export const CONTACT_EMAIL = "hello@almondmom.online";
 
 export const SITE_URL = "https://almondmom.online/desk";
 
