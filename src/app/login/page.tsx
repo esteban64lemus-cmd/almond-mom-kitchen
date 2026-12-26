@@ -97,8 +97,11 @@ export default function LoginPage() {
     const formData = new FormData(e.currentTarget);
     const result = isLogin ? await signIn(formData) : await signUp(formData);
 
-    if (result?.error) {
+    if (result && "error" in result && result.error) {
       setError(result.error);
+      setLoading(false);
+    } else if (result && "checkEmail" in result && result.checkEmail) {
+      setResetMessage(result.checkEmail);
       setLoading(false);
     }
   };
@@ -121,10 +124,12 @@ export default function LoginPage() {
         {/* Logo & Header Section */}
         <div className="mb-10 text-center">
           <h1 className="mb-4 block font-serif text-5xl tracking-tight text-stone-800 italic">
-            Sanctuary Access
+            {isLogin ? "Welcome back" : "Join Almond Mom"}
           </h1>
           <p className="text-sm font-light text-stone-500">
-            Step into your clean eating companion.
+            {isLogin
+              ? "Log in to your kitchen."
+              : "Free account: rescue your fridge, plan meals and save recipes."}
           </p>
         </div>
 
