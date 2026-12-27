@@ -27,6 +27,17 @@ async function requireAiAccess(): Promise<AIResponse<never> | null> {
   };
 }
 
+// Caps keep one request from running up a large AI bill.
+const MAX_INPUT_CHARS = 500;
+const MAX_ITEMS = 30;
+const TOO_LONG = `Please keep it under ${MAX_INPUT_CHARS} characters.`;
+// Upstream errors can carry provider details; visitors get a plain message.
+const AI_UNAVAILABLE = "Almond Mom AI is busy right now. Please try again in a minute.";
+
+function tooLong(input: string) {
+  return typeof input !== "string" || input.length > MAX_INPUT_CHARS;
+}
+
 interface CravingData {
   deficiency: string;
   alternative: string;
@@ -117,6 +128,7 @@ export async function analyzeCraving(
 ): Promise<AIResponse<CravingData>> {
   const denied = await requireAiAccess();
   if (denied) return denied;
+  if (tooLong(input)) return { success: false, error: TOO_LONG };
 
   const prompt = `User is craving: "${input}". Act as a high-end wellness coach. Analyze the craving. Explain the biological deficiency (magnesium, etc.), provide a whole-food alternative, the science behind it, and a motivational tip.`;
 
@@ -133,7 +145,7 @@ export async function analyzeCraving(
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Craving analysis error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: AI_UNAVAILABLE };
   }
 }
 
@@ -142,6 +154,7 @@ export async function auditFridgeItem(
 ): Promise<AIResponse<FridgeAuditData>> {
   const denied = await requireAiAccess();
   if (denied) return denied;
+  if (tooLong(input)) return { success: false, error: TOO_LONG };
 
   const prompt = `User has "${input}" in their refrigerator. Act as a strict but encouraging holistic wellness coach. Analyze this food item. Provide a verdict ("Keep" or "Toss"), identify any hidden toxins (seed oils, sugars, gums), suggest a clean swap, and explain the biological impact.`;
 
@@ -158,7 +171,7 @@ export async function auditFridgeItem(
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Fridge audit error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: AI_UNAVAILABLE };
   }
 }
 
@@ -167,6 +180,9 @@ export async function generateCleanRecipe(
 ): Promise<AIResponse<CleanRecipeData>> {
   const denied = await requireAiAccess();
   if (denied) return denied;
+  if (!Array.isArray(items) || items.length > MAX_ITEMS || items.some(tooLong)) {
+    return { success: false, error: `Please list up to ${MAX_ITEMS} short items.` };
+  }
 
   const prompt = `I have these items in my fridge/pantry: ${items.join(", ")}. Act as an Almond Mom Kitchen wellness chef. Create a highly aesthetic, clean-girl, gut-friendly recipe using some of these items (and basic pantry staples). Output the title, prep time, ingredients list, step-by-step instructions, and the core wellness benefit.`;
 
@@ -184,7 +200,7 @@ export async function generateCleanRecipe(
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Recipe generation error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: AI_UNAVAILABLE };
   }
 }
 
@@ -193,6 +209,7 @@ export async function upgradeGroceryList(
 ): Promise<AIResponse<GroceryUpgradeItem[]>> {
   const denied = await requireAiAccess();
   if (denied) return denied;
+  if (tooLong(input)) return { success: false, error: TOO_LONG };
 
   const prompt = `Here is my standard grocery list: "${input}". Act as an elite holistic wellness coach. Upgrade this list to the cleanest, highest-quality 'Almond Mom' standards. For each item, provide the original name, a specific clean brand or whole-food alternative swap, and the health reason.`;
 
@@ -216,6 +233,6 @@ export async function upgradeGroceryList(
   } catch (err: unknown) {
     const error = err as Error;
     console.error("Grocery upgrade error:", error);
-    return { success: false, error: error.message };
+    return { success: false, error: AI_UNAVAILABLE };
   }
 }
