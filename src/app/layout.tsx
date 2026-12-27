@@ -141,8 +141,7 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
-        "selection:bg-copper/20",
-        outfit.variable,
+                outfit.variable,
         playfair.variable,
         caveat.variable,
         jakarta.variable,
