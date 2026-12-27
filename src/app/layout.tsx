@@ -5,6 +5,8 @@ import { SEOHandler } from "@/components/global/SEO-Handler";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Script from "next/script";
+import { getAdsenseClient } from "@/lib/monetization";
 import { CartProvider } from "@/components/cart-provider";
 import { SavedProvider } from "@/components/saved-provider";
 import {
@@ -95,6 +97,9 @@ export default function RootLayout({
   // Global entity graph: Organization + WebSite + the web app. Name/alternateName pair is what
   // ties "Almond Mom" and "Almond Mom Kitchen" together as one entity for Google.
   const orgId = `${SITE_URL}/#organization`;
+  // AdSense loads only once NEXT_PUBLIC_ADSENSE_CLIENT is set in Vercel. Google's own consent
+  // message (AdSense → Privacy & messaging) rides on this same tag for EEA/UK visitors.
+  const adsenseClient = getAdsenseClient();
   const siteSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -152,6 +157,15 @@ export default function RootLayout({
         <CartProvider>
           <SavedProvider>{children}</SavedProvider>
         </CartProvider>
+        {adsenseClient ? (
+          <Script
+            id="adsense"
+            async
+            strategy="afterInteractive"
+            crossOrigin="anonymous"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+          />
+        ) : null}
         <Analytics />
         <SpeedInsights />
       </body>

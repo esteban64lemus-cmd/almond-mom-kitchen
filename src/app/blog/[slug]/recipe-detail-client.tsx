@@ -19,6 +19,7 @@ import {
   getAffiliateLink,
   getAffiliateSearchLink,
 } from "@/lib/Affiliate-Engine";
+import { AdSlot } from "@/components/marketing/ad-slot";
 import { useCart } from "@/components/cart-provider";
 import { useSaved } from "@/components/saved-provider";
 import BottomNav from "@/components/bottom-nav";
@@ -209,6 +210,8 @@ export function RecipeDetailClient({ recipe }: { recipe: Recipe }) {
               ))}
             </ol>
           </section>
+
+          <AdSlot />
         </div>
       </div>
 

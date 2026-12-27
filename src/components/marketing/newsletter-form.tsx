@@ -63,7 +63,7 @@ export function NewsletterForm({
   }
 
   return (
-    <div className="rounded-[28px] border border-sage/25 bg-sage/10 p-6 md:p-8">
+    <div id="letter" className="scroll-mt-28 rounded-[28px] border border-sage/25 bg-sage/10 p-6 md:p-8">
       <h3 className="font-serif text-2xl font-bold text-ink">{heading}</h3>
       <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink/65">{subcopy}</p>
       <form onSubmit={onSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">

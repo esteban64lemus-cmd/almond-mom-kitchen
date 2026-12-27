@@ -7,6 +7,8 @@ import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { ConversionCta } from "@/components/marketing/conversion-cta";
 import { SEOHandler } from "@/components/global/SEO-Handler";
 import { InlineMarkdown } from "@/components/marketing/inline-markdown";
+import { AdSlot } from "@/components/marketing/ad-slot";
+import { EbookCta } from "@/components/marketing/ebook-cta";
 import { getAllJournalSlugs, getJournalPost, journalPosts } from "@/content/journal/posts";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
@@ -111,8 +113,9 @@ export default async function JournalArticlePage({ params }: PageProps) {
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl space-y-10">
-          {post.sections.map((section) => (
+          {post.sections.map((section, index) => (
             <section key={section.heading}>
+              {index === 2 ? <AdSlot /> : null}
               <h2 className="font-serif text-2xl font-bold md:text-3xl">{section.heading}</h2>
               {section.body.map((paragraph) => (
                 <p key={paragraph.slice(0, 48)} className="mt-4 text-base leading-relaxed text-ink/75">
@@ -121,6 +124,8 @@ export default async function JournalArticlePage({ params }: PageProps) {
               ))}
             </section>
           ))}
+
+          <EbookCta />
 
           <ConversionCta
             source={`journal-${post.slug}`}

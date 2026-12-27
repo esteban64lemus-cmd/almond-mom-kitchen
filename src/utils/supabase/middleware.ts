@@ -63,6 +63,8 @@ export const createClient = async (request: NextRequest) => {
     path === "/login" ||
     path === "/sitemap.xml" ||
     path === "/robots.txt" ||
+    path === "/ads.txt" ||
+    path === "/ebook" ||
     path === "/welcome" ||
     path === "/mission" ||
     path === "/privacy" ||
