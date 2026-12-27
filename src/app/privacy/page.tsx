@@ -23,7 +23,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Almond Mom · Legal"
       title="Privacy Policy"
-      updated="December 17, 2026"
+      updated="December 26, 2026"
     >
       <p>
         Almond Mom Kitchen (&ldquo;Almond Mom,&rdquo; &ldquo;we,&rdquo;
@@ -89,7 +89,8 @@ export default function PrivacyPage() {
           and Shop Upgrader suggestions from the text you enter
         </li>
         <li>
-          <strong>Kit</strong> — sends the Sunday letter and sells the ebook
+          <strong>Kit</strong> — stores newsletter subscribers, sends the
+          newsletter, and sells the ebook
         </li>
         <li>
           <strong>Stripe</strong> — processes ebook payments through Kit

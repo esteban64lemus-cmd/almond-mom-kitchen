@@ -1,6 +1,5 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
-import { addToKit } from "@/lib/kit";
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -29,10 +28,6 @@ export async function POST(request: Request) {
   if (!email || !isValidEmail(email)) {
     return NextResponse.json({ ok: false, error: "Enter a valid email address" }, { status: 400 });
   }
-
-  // Send to Kit (the Sunday letter's mailing tool) when its keys are set. Never log the email.
-  const kit = await addToKit(email, { referrer: source });
-  if (kit === "failed") console.info("[newsletter] kit sync failed");
 
   const supabase = createServiceClient();
   if (!supabase) {

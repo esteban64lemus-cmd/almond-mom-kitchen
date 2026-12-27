@@ -17,9 +17,8 @@ export const SITE_KEYWORDS = [
   "AI fridge recipes",
   "seed oil free recipes",
 ];
-// Working inbox (already public on /desk). Swap to hello@almondmom.online once
-// Cloudflare Email Routing (free) forwards it to Gmail.
-export const CONTACT_EMAIL = "esteban64lemus@gmail.com";
+// Public contact address. Spaceship email forwarding delivers it to the owner's inbox.
+export const CONTACT_EMAIL = "hello@almondmom.online";
 export const FOUNDER_NAME = "Esteban Lemus";
 // X caps handles at 15 chars; "@almondmomkitchen" (16) can't be registered. Set once claimed.
 export const X_HANDLE: string | undefined = undefined;
