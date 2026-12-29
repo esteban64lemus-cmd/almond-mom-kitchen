@@ -20,38 +20,38 @@
   --lime-border: #eef4d4;
   --glass: rgba(255, 255, 255, 0.8);
   /* "Clean girl" warm neutrals for the quest dashboard */
-  --ivory: #fbf8f1;
-  --sage: #9caf88;
+  --ivory: #fbf6ef;
+  --sage: #a7b89a;
   --sage-light: #eef2e8;
   --taupe: #8b7d6b;
   --terracotta: #c8744f;
   --scrap-paper: #f6efdc;
-  /* Mix direction: warm cream kitchen, coral accent. Not near-black. */
-  --background: #fff8f1;
-  --foreground: #3d2914;
-  --card: #ffffff;
-  --card-foreground: #3d2914;
-  --popover: #ffffff;
-  --popover-foreground: #3d2914;
-  --primary: #ff8b5c;
+  /* Almond Journal look: almond cream, sage green, blush. Soft and cozy. */
+  --background: #fbf6ef;
+  --foreground: #3b2f2a;
+  --card: #fffdf9;
+  --card-foreground: #3b2f2a;
+  --popover: #fffdf9;
+  --popover-foreground: #3b2f2a;
+  --primary: #5f7354;
   --primary-foreground: #ffffff;
-  --secondary: #ffe8d6;
-  --secondary-foreground: #3d2914;
-  --muted: #ffe8d6;
-  --muted-foreground: #8b7355;
-  --accent: #ffe0d0;
-  --accent-foreground: #3d2914;
+  --secondary: #e8d5bd;
+  --secondary-foreground: #3b2f2a;
+  --muted: #f3e8da;
+  --muted-foreground: #7a675c;
+  --accent: #f2cfc4;
+  --accent-foreground: #3b2f2a;
   --destructive: #e5484d;
-  --border: #f0d5c0;
-  --input: #f0d5c0;
-  --ring: #ff8b5c;
-  --cream: #fff8f1;
-  --ink: #3d2914;
+  --border: #eadfd2;
+  --input: #eadfd2;
+  --ring: #5f7354;
+  --cream: #fbf6ef;
+  --ink: #3b2f2a;
   --obsidian: #1c1917;
-  --faint: #c4a882;
-  --coral: #ff8b5c;
-  --coral-strong: #e86a3a;
-  --coral-soft: #ffe0d0;
+  --faint: #c9b49a;
+  --coral: #5f7354;
+  --coral-strong: #4b5c42;
+  --coral-soft: #f2cfc4;
   --protein: #3dbe7a;
   --carbs: #ffb020;
   --fat: #5b8def;
@@ -63,14 +63,14 @@
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --shadow-card: 0 12px 28px rgba(61, 41, 20, 0.08);
+  --shadow-card: 0 12px 28px rgba(59, 47, 42, 0.07);
   --shadow-lift: 0 16px 32px rgba(61, 41, 20, 0.12);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 1rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -118,6 +118,9 @@
   --font-hand: var(--font-caveat);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-playfair);
+  --font-playfair: var(--font-playfair);
+  --color-copper: var(--terracotta);
+  --color-blush: var(--coral-soft);
   --font-display: var(--font-nunito);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -158,12 +161,64 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
-  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   background: var(--cream);
   color: var(--ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sage) 35%, transparent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Soft grain-free gradient wash used behind heroes. */
+.almond-wash {
+  background:
+    radial-gradient(60% 50% at 15% 10%, color-mix(in srgb, var(--coral-soft) 55%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 90% 20%, color-mix(in srgb, var(--sage) 28%, transparent), transparent 70%),
+    var(--cream);
+}
+
+/* Smooth entrance and scroll reveal. Pure CSS, so it costs no JavaScript and
+   turns off for people who ask their device for less motion. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 0.8s var(--ease-emphasis) both;
+  }
+  .rise-in-1 { animation-delay: 0.08s; }
+  .rise-in-2 { animation-delay: 0.16s; }
+  .rise-in-3 { animation-delay: 0.24s; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 .glass {
@@ -283,5 +338,14 @@ body {
   }
   html {
     @apply font-sans;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

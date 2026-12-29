@@ -1,306 +1,179 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
-import { 
-  Sparkles, 
-  ShieldCheck, 
-  ArrowRight, 
-  ChevronDown,
-  ShoppingBag,
-  Refrigerator,
-  Zap,
-  CheckCircle2
-} from "lucide-react";
+import { ArrowRight, BookOpen, Refrigerator, ShoppingBag, Check } from "lucide-react";
 import { NewsletterForm } from "@/components/marketing/newsletter-form";
 import { DeskLeadCta } from "@/components/marketing/desk-lead";
-import { AFFILIATE_DISCLOSURE } from "@/lib/Affiliate-Engine";
+import { MarketingFooter, MarketingNav } from "@/components/marketing/site-chrome";
+
+const features = [
+  {
+    icon: Refrigerator,
+    title: "Fridge Rescue",
+    desc: "Tell us what's in your fridge and get a simple, real-food recipe that uses it up before it goes to waste.",
+    href: "/login",
+    tint: "bg-sage-light text-primary",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Grocery swaps",
+    desc: "Paste your shopping list and see gentle, whole-food swaps for the items you buy every week.",
+    href: "/login",
+    tint: "bg-blush text-coral-strong",
+  },
+  {
+    icon: BookOpen,
+    title: "The Journal",
+    desc: "Cozy guides on pantry basics, label reading and weeknight cooking, written in plain words.",
+    href: "/journal",
+    tint: "bg-secondary text-ink",
+  },
+];
+
+const promises = [
+  "Real food, not rules",
+  "Simple recipes for busy weeknights",
+  "Plain-language guides",
+  "Free to start",
+];
 
 export default function LandingPage() {
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
-  };
-
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#FBF9F6]">
-      {/* Navigation */}
-      <nav className="fixed top-0 z-50 w-full bg-white/40 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <div className="flex items-center gap-2">
-            <span className="font-playfair text-2xl font-bold tracking-tighter text-obsidian">
-              ALMOND<span className="text-sage italic">MOM</span>
+    <main className="relative min-h-screen overflow-hidden bg-background">
+      <MarketingNav ctaHref="/login" ctaLabel="Start cooking" />
+
+      {/* Hero */}
+      <section className="almond-wash relative px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <span className="rise-in inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card/70 px-4 py-1.5 text-xs font-semibold tracking-[0.16em] text-primary uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" /> A cozy kitchen companion
             </span>
+            <h1 className="rise-in rise-in-1 mt-6 font-serif text-5xl leading-[1.05] font-bold text-ink md:text-7xl">
+              Good food, <span className="text-primary italic">made simple.</span>
+            </h1>
+            <p className="rise-in rise-in-2 mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+              Almond Mom helps you cook with what you have, shop a little smarter
+              and feel calm in your kitchen. Recipes, swaps and guides for real
+              families, without the guilt.
+            </p>
+            <div className="rise-in rise-in-3 mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/login"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_12px_30px_rgba(95,115,84,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-coral-strong"
+              >
+                Start cooking
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/journal"
+                className="inline-flex items-center justify-center rounded-full border border-border bg-card/80 px-8 py-4 text-base font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:shadow-md"
+              >
+                Read the Journal
+              </Link>
+            </div>
+            <ul className="rise-in rise-in-3 mt-10 grid max-w-md grid-cols-2 gap-3 text-sm text-ink/70">
+              {promises.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-primary" /> {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="hidden items-center gap-8 md:flex">
-            <a href="#solutions" className="text-sm font-medium text-obsidian/60 hover:text-obsidian transition-colors">Solutions</a>
-            <Link href="/mission" className="text-sm font-medium text-obsidian/60 hover:text-obsidian transition-colors">Mission</Link>
-            <Link href="/blog" className="text-sm font-medium text-obsidian/60 hover:text-obsidian transition-colors">Recipes</Link>
-            <Link href="/journal" className="text-sm font-medium text-obsidian/60 hover:text-obsidian transition-colors">Journal</Link>
-            <Link href="/desk" className="text-sm font-medium text-obsidian/60 hover:text-obsidian transition-colors">Desk</Link>
-            <Link
-              href="/desk#book"
-              className="rounded-full bg-obsidian px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105 active:scale-95 shadow-lg shadow-obsidian/10"
-            >
-              Book Desk
-            </Link>
-          </div>
-          <div className="flex items-center gap-2 md:hidden">
-            <Link
-              href="/desk#book"
-              className="rounded-full bg-obsidian px-4 py-2 text-xs font-semibold text-white"
-            >
-              Book Desk
-            </Link>
+
+          <div className="rise-in rise-in-2 relative">
+            <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-blush/60 blur-2xl" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-card shadow-[0_30px_60px_rgba(59,47,42,0.15)]">
+              <Image
+                src="/images/hero.png"
+                alt="A sunny kitchen counter with greens, almonds, avocados and olive oil"
+                fill
+                priority
+                sizes="(min-width: 768px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="animate-float absolute -bottom-6 -left-6 hidden rounded-3xl border border-border bg-card/90 px-5 py-4 shadow-lg backdrop-blur md:block">
+              <p className="font-hand text-2xl text-ink">Sunday letter</p>
+              <p className="text-xs text-muted-foreground">One cozy email a week</p>
+            </div>
           </div>
         </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative flex min-h-screen items-center justify-center pt-20">
-        <div className="absolute inset-0 z-0 opacity-40">
-          <Image
-            src="/hero_organic_kitchen_1777091518808.png"
-            alt="Organic Luxury Kitchen"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-[#FBF9F6]/80 via-[#FBF9F6]/20 to-[#FBF9F6]" />
-        </div>
-
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={containerVariants}
-          className="relative z-10 mx-auto max-w-4xl px-6 text-center"
-        >
-          <motion.div variants={itemVariants} className="mb-6 flex justify-center">
-            <span className="flex items-center gap-2 rounded-full bg-sage/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-sage border border-sage/20">
-              <Sparkles className="h-3 w-3" /> The Rebirth of Clean Eating
-            </span>
-          </motion.div>
-          <motion.h1 
-            variants={itemVariants}
-            className="mb-6 font-playfair text-6xl font-bold leading-[1.1] text-obsidian md:text-8xl"
-          >
-            Luxury in every <br />
-            <span className="text-sage italic">ingredient.</span>
-          </motion.h1>
-          <motion.p 
-            variants={itemVariants}
-            className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-obsidian/70 md:text-xl"
-          >
-            Almond Mom is the elite AI kitchen companion for the modern, 
-            health-conscious family. We transform the complex world of 
-            organic nutrition into a seamless, high-end experience.
-          </motion.p>
-          <motion.div variants={itemVariants} className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link 
-              href="/login" 
-              className="group flex items-center gap-2 rounded-full bg-obsidian px-8 py-4 text-lg font-bold text-white transition-all hover:bg-obsidian/90 hover:shadow-2xl hover:shadow-obsidian/20 active:scale-95"
-            >
-              Start Cooking <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <a 
-              href="#solutions" 
-              className="flex items-center gap-2 rounded-full border border-obsidian/10 bg-white/50 px-8 py-4 text-lg font-bold text-obsidian backdrop-blur-sm transition-all hover:bg-white hover:shadow-xl active:scale-95"
-            >
-              The Vision
-            </a>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 1 }}
-            className="absolute -bottom-24 left-1/2 -translate-x-1/2"
-          >
-            <ChevronDown className="h-8 w-8 animate-bounce text-obsidian/20" />
-          </motion.div>
-        </motion.div>
       </section>
 
-      {/* Solutions Grid */}
-      <section id="solutions" className="py-24 px-6">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16 text-center">
-            <h2 className="mb-4 font-playfair text-4xl font-bold text-obsidian md:text-5xl">Your Intelligent Pantry.</h2>
-            <p className="mx-auto max-w-2xl text-lg text-obsidian/60 italic">
-              &quot;We don&apos;t just eat. We curate our vitality.&quot;
-            </p>
+      {/* Features */}
+      <section id="solutions" className="px-6 py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="reveal mb-14 max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">What&apos;s inside</p>
+            <h2 className="mt-3 font-serif text-4xl font-bold text-ink md:text-5xl">
+              Your kitchen, a little calmer.
+            </h2>
           </div>
-
-          <div className="grid gap-8 md:grid-cols-3">
-            {[
-              {
-                icon: Refrigerator,
-                title: "Fridge Rescue",
-                desc: "Real-time AI auditing. Snap a photo, and we'll identify every toxic additive while crafting a gourmet, clean-label recipe from your inventory.",
-                color: "bg-sage/10 text-sage"
-              },
-              {
-                icon: ShoppingBag,
-                title: "Shop Upgrader",
-                desc: "Never settle for 'good enough.' Paste your shopping list, and our AI suggests elite, organic, and high-protein alternatives for everything.",
-                color: "bg-copper/10 text-copper"
-              },
-              {
-                icon: ShieldCheck,
-                title: "Clean Label Verified",
-                desc: "Our proprietary database flags hidden gums, seed oils, and artificial sweeteners before they ever touch your kitchen counter.",
-                color: "bg-obsidian/5 text-obsidian"
-              }
-            ].map((feature, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -10 }}
-                className="group rounded-3xl bg-white p-10 shadow-sm transition-all hover:shadow-2xl hover:shadow-obsidian/5 border border-obsidian/[0.03]"
+          <div className="grid gap-6 md:grid-cols-3">
+            {features.map((feature) => (
+              <Link
+                key={feature.title}
+                href={feature.href}
+                className="reveal group rounded-[2rem] border border-border bg-card p-8 transition-all duration-500 ease-[var(--ease-emphasis)] hover:-translate-y-1.5 hover:shadow-[0_24px_50px_rgba(59,47,42,0.10)]"
               >
-                <div className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${feature.color}`}>
-                  <feature.icon className="h-7 w-7" />
+                <div className={`mb-6 flex h-12 w-12 items-center justify-center rounded-2xl ${feature.tint}`}>
+                  <feature.icon className="h-6 w-6" />
                 </div>
-                <h3 className="mb-4 font-playfair text-2xl font-bold text-obsidian">{feature.title}</h3>
-                <p className="leading-relaxed text-obsidian/60">{feature.desc}</p>
-              </motion.div>
+                <h3 className="font-serif text-2xl font-bold text-ink">{feature.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink/65">{feature.desc}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  Try it
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Mission Statement */}
-      <section id="manifesto" className="bg-obsidian py-32 text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-sage/10 blur-[100px] rounded-full translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-1/4 h-full bg-copper/5 blur-[80px] rounded-full -translate-x-1/2" />
-        
-        <div className="mx-auto max-w-5xl px-6 relative z-10">
-          <div className="grid items-center gap-16 md:grid-cols-2">
-            <div>
-              <span className="mb-6 block text-xs font-black uppercase tracking-[0.3em] text-sage">The Manifesto</span>
-              <h2 className="mb-8 font-playfair text-4xl font-bold leading-tight md:text-6xl">
-                Luxury is <br />
-                <span className="text-sage italic">knowing</span> what&apos;s inside.
-              </h2>
-              <p className="mb-10 text-xl font-light leading-relaxed text-white/70">
-                In a world of ultra-processed convenience, Almond Mom returns 
-                standard to the home. We believe your kitchen should be your 
-                sanctuary, and your food should be your greatest investment.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "Zero Seed Oils Policy",
-                  "Elite Protein Optimization",
-                  "Transparent Traceability",
-                  "Chef-Curated AI Intelligence"
-                ].map((item, idx) => (
-                  <li key={idx} className="flex items-center gap-3 text-sage/80 font-medium">
-                    <CheckCircle2 className="h-5 w-5" /> {item}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/mission"
-                className="mt-10 inline-flex items-center gap-2 text-sm font-bold text-sage hover:text-white transition-colors"
-              >
-                Read the full mission <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <div className="relative aspect-square overflow-hidden rounded-[40px] shadow-2xl">
-              <Image 
-                src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800"
-                alt="Clean Label Ingredients"
-                fill
-                className="object-cover grayscale-[0.2] hover:scale-110 transition-transform duration-1000"
-              />
-            </div>
+      {/* Mission */}
+      <section className="px-6 py-12">
+        <div className="reveal mx-auto grid max-w-6xl items-center gap-12 overflow-hidden rounded-[2.5rem] bg-sage-light p-10 md:grid-cols-2 md:p-16">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">Our mission</p>
+            <h2 className="mt-3 font-serif text-4xl leading-tight font-bold text-ink md:text-5xl">
+              Knowing what&apos;s inside, <span className="text-primary italic">without the stress.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink/70">
+              We believe a home kitchen should feel like a safe, happy place.
+              Almond Mom keeps things simple: cook with what you have, read labels
+              with confidence and enjoy the food you make.
+            </p>
+            <Link
+              href="/mission"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-coral-strong"
+            >
+              Read the full mission <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]">
+            <Image
+              src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800"
+              alt="A bowl of colorful vegetable soup"
+              fill
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover transition-transform duration-[1.5s] ease-[var(--ease-standard)] hover:scale-105"
+            />
           </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="py-32 px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="mx-auto max-w-4xl rounded-[50px] bg-sage/10 p-16 md:p-24 border border-sage/20 relative overflow-hidden"
-        >
-          <div className="absolute top-0 left-0 w-24 h-24 bg-sage/20 blur-3xl rounded-full -translate-x-12 -translate-y-12" />
-          <h2 className="mb-8 font-playfair text-4xl font-bold text-obsidian md:text-6xl">Ready for the Rebirth?</h2>
-          <p className="mx-auto mb-12 max-w-xl text-lg text-obsidian/70">
-            Join the elite circle of home-makers who refuse to compromise on quality. 
-            Access your intelligent kitchen vault today.
-          </p>
-          <Link 
-            href="/login" 
-            className="inline-flex items-center gap-3 rounded-full bg-obsidian px-10 py-5 text-xl font-bold text-white shadow-2xl transition-all hover:bg-obsidian/90 hover:-translate-y-1 hover:shadow-obsidian/30 active:translate-y-0"
-          >
-            Launch the App <Zap className="h-6 w-6 fill-current" />
-          </Link>
-        </motion.div>
-      </section>
-
-      <section className="mx-auto max-w-3xl space-y-10 px-6 pb-24 text-left">
-        <DeskLeadCta source="welcome" />
-        <NewsletterForm source="welcome" />
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-obsidian/5 py-12 px-6">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 md:flex-row">
-          <span className="font-playfair text-xl font-bold text-obsidian">
-            ALMOND<span className="text-sage italic">MOM</span>
-          </span>
-          <div className="text-center text-sm font-medium text-obsidian/40">
-            &copy; {new Date().getFullYear()} Almond Mom Kitchen. Organic Luxury Living.
-            <span className="mt-1 block max-w-md text-[11px] tracking-wide text-obsidian/30">
-              {AFFILIATE_DISCLOSURE}
-            </span>
-          </div>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link href="/desk#book" className="text-xs font-bold uppercase tracking-widest text-sage hover:text-obsidian transition-colors">
-              Desk by Seb
-            </Link>
-            <a
-              href="https://instagram.com/a_bagel_hater"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-bold uppercase tracking-widest text-obsidian/60 hover:text-obsidian transition-colors"
-            >
-              Instagram
-            </a>
-            <Link href="/mission" className="text-xs font-bold uppercase tracking-widest text-obsidian/60 hover:text-obsidian transition-colors">
-              Mission
-            </Link>
-            <Link href="/journal" className="text-xs font-bold uppercase tracking-widest text-obsidian/60 hover:text-obsidian transition-colors">
-              Journal
-            </Link>
-            <a
-              href="https://esteban.almondmom.online"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs font-bold uppercase tracking-widest text-obsidian/60 hover:text-obsidian transition-colors"
-            >
-              Esteban
-            </a>
-          </div>
+      {/* Sign up */}
+      <section className="mx-auto max-w-3xl space-y-10 px-6 py-24 text-left">
+        <div className="reveal">
+          <NewsletterForm source="welcome" />
         </div>
-      </footer>
+        <div className="reveal">
+          <DeskLeadCta source="welcome" />
+        </div>
+      </section>
+
+      <MarketingFooter />
     </main>
   );
 }
